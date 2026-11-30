@@ -462,6 +462,8 @@ const SUPABASE_URL = "https://bjlhmkwxlrvatnlwjcln.supabase.co";
 const CHAVE_PUBLICA = "sb_publishable_s4_6UV8RA2bFOH0BfR9jLw_EC4VV1N1"; // pública por natureza; a segurança está no banco (RLS)
 const FUNCAO = SUPABASE_URL + "/functions/v1/primeiro-acesso";
 const DOMINIO_INTERNO = "@sgt.interno";
+// aba aberta pela Área técnica como usuário de teste: não herda a sessão do(a) Programador(a)
+if (location.hash === "#teste" && window.opener) { try { sessionStorage.clear(); } catch {} }
 const SENHA_REGRA = "pelo menos 8 caracteres, com letra maiúscula, letra minúscula, número e caractere especial.";
 const senhaForte = (s) => s.length >= 8 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /\d/.test(s) && /[!@#$%^&*()_+\-=\[\]{};'\\:"|<>?,./`~]/.test(s);
 
@@ -1123,6 +1125,7 @@ $("importar").addEventListener("click", async () => {
 <script src="rpa.js?v=1"></script>
 <script src="seguranca.js?v=3"></script>
 <script src="notificacoes.js?v=1"></script>
+<script src="teste.js?v=1"></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {}));</script>
 </body>
 </html>
